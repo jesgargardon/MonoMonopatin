@@ -86,8 +86,6 @@ python codigo/main.py
 
 **Ejecuta los comandos desde la raíz del repositorio**, porque las imágenes, fuentes y sonidos se cargan mediante rutas relativas a `recursos/`.
 
-El punto de entrada del juego es `codigo/main.py`. El comando `monomonopatin` definido en la configuración del proyecto todavía ejecuta una función de ejemplo.
-
 ## Estructura del proyecto
 
 ```text
