@@ -1,16 +1,19 @@
+from pathlib import Path
+
 import pygame
 class Marcador():
     def __init__(self,juego):
         self.ventana=juego.ventana
         self.num_monedas=0
+        raiz_proyecto = Path(__file__).resolve().parents[1]
         self.img_moneda= pygame.image.load(
-                            "recursos/Moneda.png")
+                            raiz_proyecto / "recursos" / "Moneda.png")
         self.alto_moneda=self.img_moneda.get_rect().height
         self.ancho_moneda=self.img_moneda.get_rect().width
         self.fuente=pygame.font.Font(
-                           "recursos/Nise.ttf", 50)
+                           raiz_proyecto / "recursos" / "Nise.ttf", 50)
         self.img_jugador=pygame.image.load(
-                     "recursos/Mono_small.png")
+                     raiz_proyecto / "recursos" / "Mono_small.png")
         self.alto_jugador=self.img_jugador.get_rect().height
         self.ancho_jugador=self.img_jugador.get_rect().width
 

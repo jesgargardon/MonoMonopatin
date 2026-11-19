@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pygame
 import random
 class Bola(pygame.sprite.Sprite):
@@ -5,7 +7,8 @@ class Bola(pygame.sprite.Sprite):
         super().__init__()
         self.pa_alto=juego.pantalla_alto
         self.pa_ancho=juego.pantalla_ancho
-        self.image= pygame.image.load("recursos/BolaDeFuego.png")
+        raiz_proyecto = Path(__file__).resolve().parents[1]
+        self.image= pygame.image.load(raiz_proyecto / "recursos" / "BolaDeFuego.png")
         self.x=float(x)
         self.y=float(y)
         # rectángulo contenedor

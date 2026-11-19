@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pygame
 class Jugador(pygame.sprite.Sprite):
     def __init__(self,juego):
@@ -5,8 +7,9 @@ class Jugador(pygame.sprite.Sprite):
         self.pa_alto=juego.pantalla_alto
         self.pa_ancho=juego.pantalla_ancho
         # animación
-        mono_1=pygame.image.load("recursos/Mono_1.png")
-        mono_2=pygame.image.load("recursos/Mono_2.png")
+        raiz_proyecto = Path(__file__).resolve().parents[1]
+        mono_1=pygame.image.load(raiz_proyecto / "recursos" / "Mono_1.png")
+        mono_2=pygame.image.load(raiz_proyecto / "recursos" / "Mono_2.png")
         self.imagenes=[mono_1,mono_2]
         self.index=0
         self.image=self.imagenes[self.index]

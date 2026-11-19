@@ -1,3 +1,4 @@
+from pathlib import Path
 import pygame
 class Boton():
     def __init__(self,juego,texto):
@@ -7,8 +8,9 @@ class Boton():
         self.ancho, self.alto= 200,70
         self.color=(0,0,0)
         self.color_texto =(255,255,255)
+        raiz_proyecto = Path(__file__).resolve().parents[1]
         self.fuente=pygame.font.Font(
-                           "recursos/Nise.ttf", 50)
+                           raiz_proyecto / "recursos" / "Nise.ttf", 50)
         #rectangulo contenedor centrado en pantalla
         self.rect=pygame.Rect(0,0,self.ancho,self.alto)
         self.rect.center=self.ventana_rect.center

@@ -6,14 +6,16 @@ from boton import Boton
 from fogata import Fogata
 from bola import Bola
 import random
+from pathlib import Path
 class Juego:
     def __init__(self):
         pygame.init()
         pygame.mixer.init()
-        pygame.mixer.music.load("recursos/Lucky_Day.mp3")
+        raiz_proyecto = Path(__file__).resolve().parents[1]
+        pygame.mixer.music.load(raiz_proyecto / "recursos" / "Lucky_Day.mp3")
         pygame.mixer.music.set_volume(0.3)
-        self.cash=pygame.mixer.Sound("recursos/cash.wav")
-        self.pierdeVida=pygame.mixer.Sound("recursos/PierdeVida.wav")
+        self.cash=pygame.mixer.Sound(raiz_proyecto / "recursos" / "cash.wav")
+        self.pierdeVida=pygame.mixer.Sound(raiz_proyecto / "recursos" / "PierdeVida.wav")
         info = pygame.display.Info()
         self.pantalla_ancho = info.current_w-25
         self.pantalla_alto = info.current_h-100

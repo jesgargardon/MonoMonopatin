@@ -1,14 +1,16 @@
+from pathlib import Path
 import pygame
 class Fogata(pygame.sprite.Sprite):
     def __init__(self,juego,x):
         super().__init__()
         self.pa_alto=juego.pantalla_alto
         self.pa_ancho=juego.pantalla_ancho
+        raiz_proyecto = Path(__file__).resolve().parents[1]
         # animación
-        fuego_1=pygame.image.load("recursos/Fuego_1.png")
-        fuego_2=pygame.image.load("recursos/Fuego_2.png")
-        fuego_3=pygame.image.load("recursos/Fuego_3.png")
-        fuego_4=pygame.image.load("recursos/Fuego_4.png")
+        fuego_1=pygame.image.load(raiz_proyecto / "recursos" / "Fuego_1.png")
+        fuego_2=pygame.image.load(raiz_proyecto / "recursos" / "Fuego_2.png")
+        fuego_3=pygame.image.load(raiz_proyecto / "recursos" / "Fuego_3.png")
+        fuego_4=pygame.image.load(raiz_proyecto / "recursos" / "Fuego_4.png")
         self.imagenes=[fuego_1,fuego_2,fuego_3,fuego_4]
         self.index=0
         self.image=self.imagenes[self.index]
